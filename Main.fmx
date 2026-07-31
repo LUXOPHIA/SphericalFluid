@@ -1,0 +1,146 @@
+﻿object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'Spherical Fluid'
+  ClientHeight = 720
+  ClientWidth = 1080
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object Viewport3D1: TViewport3D
+    Align = Client
+    Color = claBlack
+    Size.Width = 810.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    UsingDesignCamera = False
+    OnMouseDown = Viewport3D1MouseDown
+    OnMouseMove = Viewport3D1MouseMove
+    OnMouseUp = Viewport3D1MouseUp
+  end
+  object PanelR: TPanel
+    Align = Right
+    Position.X = 810.000000000000000000
+    Size.Width = 270.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object LabelReso: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Resolution'
+    end
+    object ComboBoxReso: TComboBox
+      Position.X = 20.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      OnChange = ComboBoxResoChange
+    end
+    object ButtonReset: TButton
+      Position.X = 20.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Reset'
+      OnClick = ButtonResetClick
+    end
+    object LabelOmega: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 128.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Omega'
+    end
+    object TrackBarOmega: TTrackBar
+      CanParentFocus = True
+      Max = 12.560000000000000000
+      Orientation = Horizontal
+      Position.X = 20.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Value = 3.140000000000000000
+      OnChange = TrackBarOmegaChange
+    end
+    object LabelAmp: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Amplitude'
+    end
+    object TrackBarAmp: TTrackBar
+      CanParentFocus = True
+      Max = 1.500000000000000000
+      Orientation = Horizontal
+      Position.X = 20.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Value = 0.700000000000000000
+      OnChange = TrackBarAmpChange
+    end
+    object LabelSpeed: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Speed'
+    end
+    object TrackBarSpeed: TTrackBar
+      CanParentFocus = True
+      Max = 2.000000000000000000
+      Orientation = Horizontal
+      Position.X = 20.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Value = 0.500000000000000000
+    end
+    object CheckBoxHyper: TCheckBox
+      Position.X = 20.000000000000000000
+      Position.Y = 310.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Hyperviscosity'
+      OnChange = CheckBoxHyperChange
+    end
+    object LabelInfo: TLabel
+      Position.X = 20.000000000000000000
+      Position.Y = 352.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 320.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.VertAlign = Leading
+      Text = ''
+    end
+  end
+  object Timer1: TTimer
+    Interval = 10
+    OnTimer = Timer1Timer
+    Left = 48
+    Top = 40
+  end
+end
